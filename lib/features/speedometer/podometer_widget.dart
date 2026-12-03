@@ -14,15 +14,33 @@ class Podometer extends StatelessWidget {
       stream: speedStatsService.statsStream,
       initialData: SpeedStats.zero,
       builder: (context, snapshot) {
+        final stats = snapshot.data ?? SpeedStats.zero;
+        final unit = speedStatsService.speedUnit.distanceLabel;
+        final elapsed = stats.elapsed;
+
         return DashboardCard(
           title: 'TOTAL DISTANCE',
-          value: '12.45',
-          unit: 'km',
+          value: stats.distance.toStringAsFixed(2),
+          unit: unit,
           stats: {
-            'ELAPSED TIME': DashboardCardStat(value: '45:32', unit: 'min'),
+            'ELAPSED TIME': DashboardCardStat(value: _formatDuration(elapsed)),
           },
         );
       },
     );
+  }
+
+  String _formatDuration(Duration duration) {
+    final hours = duration.inHours;
+    final minutes = duration.inMinutes.remainder(60);
+    final seconds = duration.inSeconds.remainder(60);
+
+    if (hours > 0) {
+      return '${hours}h ${minutes}m ${seconds}s';
+    } else if (minutes > 0) {
+      return '${minutes}m ${seconds}s';
+    } else {
+      return '${seconds}s';
+    }
   }
 }
