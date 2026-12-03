@@ -1,6 +1,6 @@
-import 'package:arzybiking/screens/dashboard_screen.dart';
-import 'package:arzybiking/screens/permissions_screen.dart';
-import 'package:arzybiking/services/permission_service.dart';
+import 'package:arzybiking/core/dashboard/dashboard_screen.dart';
+import 'package:arzybiking/core/setup/permissions_screen.dart';
+import 'package:arzybiking/core/setup/permission_service.dart';
 import 'package:material_ui/material_ui.dart';
 
 class StartupScreen extends StatefulWidget {

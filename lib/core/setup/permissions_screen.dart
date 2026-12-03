@@ -1,4 +1,4 @@
-import 'package:arzybiking/services/permission_service.dart';
+import 'package:arzybiking/core/setup/permission_service.dart';
 import 'package:material_ui/material_ui.dart';
 
 class PermissionsScreen extends StatefulWidget {

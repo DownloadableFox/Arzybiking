@@ -1,4 +1,4 @@
-import 'package:arzybiking/screens/startup_screen.dart';
+import 'package:arzybiking/core/setup/startup_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {

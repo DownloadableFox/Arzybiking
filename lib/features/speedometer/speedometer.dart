@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:arzybiking/services/speedometer_service.dart';
+import 'package:arzybiking/features/speedometer/speedometer_service.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum SpeedometerUnit { metersPerSecond, kilometersPerHour, milesPerHour }

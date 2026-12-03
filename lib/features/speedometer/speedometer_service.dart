@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:arzybiking/services/disposable_service.dart';
+import 'package:arzybiking/core/common/types.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
@@ -25,7 +25,7 @@ class GeolocatorSpeedometerService implements SpeedometerService {
   }
 }
 
-class AccelerometerSpeedometerService implements SpeedometerService, DisposableService {
+class AccelerometerSpeedometerService implements SpeedometerService, Disposable {
   AccelerometerSpeedometerService({
     this._sampleInterval = const Duration(milliseconds: 100),
   })  : _controller = StreamController<double>.broadcast() {
