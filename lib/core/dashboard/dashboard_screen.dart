@@ -1,7 +1,9 @@
+import 'package:flutter/widgets.dart';
+
+import 'package:arzybiking/core/theme/app_theme.dart';
 import 'package:arzybiking/features/speedometer/speed_stats_service.dart';
 import 'package:arzybiking/features/speedometer/speedometer_service.dart';
 import 'package:arzybiking/features/speedometer/speedometer_widget.dart';
-import 'package:material_ui/material_ui.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -11,7 +13,6 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  // Create the service once so we can dispose it when the screen is removed.
   final AccelerometerSpeedometerService _speedometerService =
       AccelerometerSpeedometerService();
 
@@ -29,12 +30,45 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Dashboard'),
-      ),
-      body: Center(
-        child: Speedometer(speedStatsService: _speedStatsService),
+    final theme = AppTheme.of(context);
+
+    return SafeArea(
+      child: ColoredBox(
+        color: theme.background,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final isWide = constraints.maxWidth >= 600;
+
+              return Flex(
+                direction: isWide ? Axis.horizontal : Axis.vertical,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: Speedometer(speedStatsService: _speedStatsService),
+                  ),
+                  SizedBox(width: isWide ? 12 : 0, height: isWide ? 0 : 12),
+                  Expanded(
+                    child: Container(
+                      padding: const EdgeInsets.all(24),
+                      decoration: BoxDecoration(
+                        color: theme.surface,
+                        border: Border.all(color: theme.secondary, width: 1),
+                      ),
+                      child: Center(
+                        child: Text(
+                          'MAP',
+                          style: TextStyle(color: theme.primary),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
       ),
     );
   }

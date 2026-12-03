@@ -1,7 +1,10 @@
+import 'package:arzybiking/core/widgets/spinner_widget.dart';
+import 'package:flutter/widgets.dart';
+
 import 'package:arzybiking/core/dashboard/dashboard_screen.dart';
 import 'package:arzybiking/core/setup/permissions_screen.dart';
 import 'package:arzybiking/core/setup/permission_service.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:arzybiking/core/theme/app_theme.dart';
 
 class StartupScreen extends StatefulWidget {
   const StartupScreen({super.key});
@@ -21,25 +24,33 @@ class _StartupScreenState extends State<StartupScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: const Center(child: CircularProgressIndicator()));
+    final theme = AppTheme.of(context);
+
+    return ColoredBox(
+      color: theme.background,
+      child: Center(
+        child: AppSpinner(size: 32, strokeWidth: 2, color: theme.primary),
+      ),
+    );
   }
 
   Future<void> _checkPermissions() async {
     final hasPermission = await _permissionService.checkLocationPermission();
 
-    // Check if the widget is still mounted before navigating to another screen
     if (!mounted) return;
 
-    if (hasPermission) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const DashboardScreen()),
-      );
-    } else {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const PermissionsScreen()),
-      );
-    }
+    final destination = hasPermission
+        ? const DashboardScreen()
+        : const PermissionsScreen();
+
+    Navigator.of(context).pushReplacement(
+      PageRouteBuilder(
+        pageBuilder: (_, _, _) => destination,
+        transitionDuration: const Duration(milliseconds: 200),
+        transitionsBuilder: (_, animation, _, child) {
+          return FadeTransition(opacity: animation, child: child);
+        },
+      ),
+    );
   }
 }
