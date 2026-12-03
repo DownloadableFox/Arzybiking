@@ -14,12 +14,22 @@ class Speedometer extends StatelessWidget {
       stream: speedStatsService.statsStream,
       initialData: SpeedStats.zero,
       builder: (context, snapshot) {
+        final stats = snapshot.data ?? SpeedStats.zero;
+        final unit = speedStatsService.speedUnit.toString();
+
         return DashboardCard(
-          title: 'TOTAL DISTANCE',
-          value: '12.45',
-          unit: 'km',
+          title: 'CURRENT SPEED',
+          value: stats.current.toStringAsFixed(1),
+          unit: unit,
           stats: {
-            'ELAPSED TIME': DashboardCardStat(value: '45:32', unit: 'min'),
+            'AVERAGE': DashboardCardStat(
+              value: stats.average.toStringAsFixed(1),
+              unit: unit,
+            ),
+            'MAXIMUM': DashboardCardStat(
+              value: stats.max.toStringAsFixed(1),
+              unit: unit,
+            ),
           },
         );
       },

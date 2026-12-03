@@ -55,7 +55,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       children: [
                         Speedometer(speedStatsService: _speedStatsService),
                         Podometer(speedStatsService: _speedStatsService),
-                        // add more cards here, the grid will re-wrap automatically
                       ],
                     ),
                   ),
