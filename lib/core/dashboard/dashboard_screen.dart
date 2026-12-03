@@ -1,4 +1,6 @@
 import 'package:arzybiking/core/dashboard/dashboard_grid_widget.dart';
+import 'package:arzybiking/features/map/map_service.dart';
+import 'package:arzybiking/features/map/map_widget.dart';
 import 'package:arzybiking/features/speedometer/podometer_widget.dart';
 import 'package:flutter/widgets.dart';
 
@@ -35,6 +37,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final theme = AppTheme.of(context);
 
     return SafeArea(
+      left: false,
+      right: false,
       child: ColoredBox(
         color: theme.background,
         child: Padding(
@@ -65,16 +69,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   Expanded(
                     flex: 3,
                     child: Container(
-                      padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
                         color: theme.surface,
                         border: Border.all(color: theme.secondary, width: 1),
                       ),
-                      child: Center(
-                        child: Text(
-                          'MAP',
-                          style: TextStyle(color: theme.primary),
-                        ),
+                      child: MapWidget(
+                        mapService: MapService()
                       ),
                     ),
                   ),
