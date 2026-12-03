@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:arzybiking/core/common/types.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
@@ -25,13 +24,12 @@ class GeolocatorSpeedometerService implements SpeedometerService {
   }
 }
 
-class AccelerometerSpeedometerService implements SpeedometerService, Disposable {
+class AccelerometerSpeedometerService implements SpeedometerService {
   AccelerometerSpeedometerService({
     this._sampleInterval = const Duration(milliseconds: 100),
-  })  : _controller = StreamController<double>.broadcast() {
+  }) : _controller = StreamController<double>.broadcast() {
     // Subscribe to the device accelerometer and cache the latest event.
-    _accelerometerSubscription =
-        accelerometerEventStream().listen((event) {
+    _accelerometerSubscription = accelerometerEventStream().listen((event) {
       _latestEvent = event;
     });
 
@@ -84,7 +82,6 @@ class AccelerometerSpeedometerService implements SpeedometerService, Disposable 
     _controller.add(_speed);
   }
 
-  @override
   void dispose() {
     _timer?.cancel();
     _accelerometerSubscription?.cancel();
@@ -97,7 +94,7 @@ class MockSpeedometerService implements SpeedometerService {
 
   @override
   Stream<double> get speedMpsStream => Stream.periodic(
-        const Duration(seconds: 1),
-        (count) => (count % 100) * 0.5, // Simulated speed values
-      );
+    const Duration(seconds: 1),
+    (count) => (count % 100) * 0.5, // Simulated speed values
+  );
 }

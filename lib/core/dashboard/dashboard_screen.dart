@@ -1,4 +1,4 @@
-import 'package:arzybiking/core/common/types.dart';
+import 'package:arzybiking/features/speedometer/speed_stats_service.dart';
 import 'package:arzybiking/features/speedometer/speedometer_service.dart';
 import 'package:arzybiking/features/speedometer/speedometer_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,16 +12,18 @@ class DashboardScreen extends StatefulWidget {
 
 class _DashboardScreenState extends State<DashboardScreen> {
   // Create the service once so we can dispose it when the screen is removed.
-  final SpeedometerService _speedometerService =
+  final AccelerometerSpeedometerService _speedometerService =
       AccelerometerSpeedometerService();
+
+  late final SpeedStatsService _speedStatsService = SpeedStatsService(
+    speedUnit: SpeedUnit.kilometersPerHour,
+    speedometerService: _speedometerService,
+  );
 
   @override
   void dispose() {
-    // Clean up resources held by the accelerometer service.
-    if (_speedometerService is Disposable) {
-      (_speedometerService as Disposable).dispose();
-    }
-    
+    _speedStatsService.dispose();
+    _speedometerService.dispose();
     super.dispose();
   }
 
@@ -32,10 +34,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         title: const Text('Dashboard'),
       ),
       body: Center(
-        child: Speedometer(
-          unit: SpeedometerUnit.kilometersPerHour,
-          speedometerService: _speedometerService,
-        ),
+        child: Speedometer(speedStatsService: _speedStatsService),
       ),
     );
   }
