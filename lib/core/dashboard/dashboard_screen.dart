@@ -1,3 +1,4 @@
+import 'package:arzybiking/core/dashboard/dashboard_grid_widget.dart';
 import 'package:arzybiking/features/speedometer/podometer_widget.dart';
 import 'package:flutter/widgets.dart';
 
@@ -49,25 +50,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   // LEFT: Dashboard cards
                   Expanded(
                     flex: 2,
-                    child: LayoutBuilder(
-                      builder: (context, cardConstraints) {
-                        final columns = cardConstraints.maxWidth >= 420 ? 2 : 1;
-
-                        return GridView(
-                          padding: EdgeInsets.zero,
-                          gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: columns,
-                                crossAxisSpacing: 12,
-                                mainAxisSpacing: 12,
-                                childAspectRatio: columns == 2 ? 1.0 : 1.5,
-                              ),
-                          children: [
-                            Speedometer(speedStatsService: _speedStatsService),
-                            Podometer(speedStatsService: _speedStatsService),
-                          ],
-                        );
-                      },
+                    child: DashboardGrid(
+                      spacing: 12,
+                      children: [
+                        Speedometer(speedStatsService: _speedStatsService),
+                        Podometer(speedStatsService: _speedStatsService),
+                        // add more cards here, the grid will re-wrap automatically
+                      ],
                     ),
                   ),
 
