@@ -11,6 +11,16 @@ class PermissionService {
     return status.isGranted;
   }
 
+  Future<bool> requestNotificationPermission() async {
+    final status = await Permission.notification.request();
+    return status.isGranted;
+  }
+
+  Future<bool> checkNotificationPermission() async {
+    final status = await Permission.notification.status;
+    return status.isGranted;
+  }
+
   Future<void> openAppSettings() async {
     await openAppSettings();
   }

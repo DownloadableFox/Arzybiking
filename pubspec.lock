@@ -429,6 +429,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.12.0"
+  media_notification_service:
+    dependency: "direct main"
+    description:
+      name: media_notification_service
+      sha256: e58b556b3ec7fadec393e95003e98dbc72f36b1844d9494b9605420571ad982f
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.0.2"
   meta:
     dependency: transitive
     description:

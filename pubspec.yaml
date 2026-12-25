@@ -15,6 +15,7 @@ dependencies:
   sensors_plus: ^7.1.1
   maplibre: ^0.4.1
   maplibre_geolocator: ^0.1.0
+  media_notification_service: ^0.0.2
 
 dev_dependencies:
   flutter_test:
